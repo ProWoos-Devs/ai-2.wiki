@@ -1,0 +1,30 @@
+**Give your computer an AI brain.**
+
+AI-2 is a Linux distro for ordinary and older PCs, based on Artix Linux (runit). It detects your hardware, assigns a capability tier, tunes the system for it, measures what the machine can really do, and recommends AI models that genuinely fit, locally where possible, remotely by explicit choice.
+
+The oldest validated machine is a 2011 laptop with 4 GB of RAM and no SSE4.1, running a 0.5B model locally.
+
+## Getting started
+
+* [[Installation]], download and verify the ISO, write the USB stick, try the live desktop, run the installer.
+* [[First Steps]], the setup wizard at first login, opening the chat, the basic commands.
+* [[Install on an existing Artix or Arch system]], the signed `[ai2]` pacman repository.
+
+## Reference
+
+* [[Commands]], every `ai-2` subcommand explained.
+* [[Capability Tiers]], the six tiers (Tiny, Light, Standard, Creator, Studio, Workstation) and how one is assigned.
+* [[AI Score and Benchmarks]], what the 0-100 score measures and why it, not RAM, gates model recommendations.
+* [[Models]], the catalog, pulling, verifying and removing models.
+* [[Local API Server]], `ai-2 serve`, an OpenAI-compatible API on your own machine.
+
+## Help
+
+* [[FAQ and Troubleshooting]], Secure Boot, CPU build variants, graphics fallback, common errors.
+* [[Validated Hardware]], machines AI-2 has been tested on, with their scores.
+
+## Elsewhere
+
+* Downloads live on the [Releases page](https://github.com/ProWoos-Devs/ai-2/releases), mirrored on [SourceForge](https://sourceforge.net/projects/ai-2/).
+* Questions and ideas go to [Discussions](https://github.com/ProWoos-Devs/ai-2/discussions), confirmed bugs to [Issues](https://github.com/ProWoos-Devs/ai-2/issues). Attach `~/ai2-report.txt` (from `ai-2 report`) to bug reports.
+* Project page: [prowoos.com/software-development/linux/ai-2](https://prowoos.com/software-development/linux/ai-2/)
