@@ -27,6 +27,8 @@ All models are Q4_K_M GGUF quantizations, downloadable anonymously (no Hugging F
 
 If a larger model fits in RAM but would be too slow, or nothing clears the speed floor, AI-2 recommends remote inference for the heavy work instead of pretending, and says why. Local where possible, remote by explicit choice.
 
+The recommendation never blocks you: if you decline its download, `ai-2 chat` and `ai-2 serve` simply use the best model already on disk.
+
 ## The starter model
 
 The ISO bundles Gemma 3 270M, so a fresh install chats with no network. AI-2 is plain about what it is, sub-1B models are fluent and fast but unreliable on facts and arithmetic. Once online, the wizard offers a model that genuinely fits your machine.

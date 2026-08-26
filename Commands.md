@@ -6,6 +6,7 @@ Every command has `--help`. `AI-2` works as a synonym for `ai-2` everywhere, and
 |---|---|
 | `ai-2 detect` | What AI-2 sees: CPU (and which llama.cpp build it needs), RAM, GPU, disk, init system. |
 | `ai-2 tier` | The assigned [[capability tier|Capability Tiers]] and why. |
+| `ai-2 profile` | Everything AI-2 knows about this machine in one view: hardware, tier, AI Score, capability stars. `--json` for scripts. |
 | `ai-2 benchmark` | Run llama.cpp on a fixed workload and compute the 0-100 [[AI Score|AI Score and Benchmarks]] and capability stars. |
 | `ai-2 recommend` | Which local model fits this machine, and when to go remote. |
 
@@ -34,6 +35,7 @@ More on the catalog and how recommendations work: [[Models]].
 | Command | What it does |
 |---|---|
 | `ai-2 chat` | Start the local AI if needed and open the chat page in the browser. |
+| `ai-2 chat --terminal` | Chat right in the terminal, no browser around it: the fastest to appear, the lightest next to the model, and it works over SSH. Used automatically when there is no graphical display. `/new` starts a fresh conversation. |
 | `ai-2 serve` | llama-server on demand with the recommended model, an OpenAI-compatible API on `http://127.0.0.1:8080`, exits when idle. See [[Local API Server]]. |
 | `ai-2 stop` | Stop the local AI and free its memory. |
 | `ai-2 wizard` | The guided setup, re-runnable any time (`--yes` for unattended). |

@@ -39,14 +39,14 @@ Windows: Rufus or balenaEtcher in their default mode.
 
 ## 3. Boot the live desktop
 
-Boot the computer from the stick (the boot-device key is shown at power-on, often F12, Esc or F9; Secure Boot is turned off in the firmware setup, often F2, Del or F10). The stick starts a live desktop that logs in by itself (user `ai-2`, password `ai-2`) without touching your disks. `START-HERE.txt` on that desktop explains everything.
+Boot the computer from the stick (the boot-device key is shown at power-on, often F12, Esc or F9; Secure Boot is turned off in the firmware setup, often F2, Del or F10). The stick starts a live desktop that logs in by itself (user `ai-2`, password `ai-2`) without touching your disks. `START-HERE.txt` on that desktop explains everything, with `EMPIEZA-AQUI.txt` (Spanish) and `START-HIER.txt` (German) next to it.
 
 * If the screen stays black, reboot and pick "Start AI-2 (safe graphics, if the screen stays black)" in the boot menu.
 * If someone is helping you remotely, the "Remote help (SSH)" desktop icon starts SSH and shows exactly what the helper types on their computer. Only machines on your own network can connect, and it ends at shutdown.
 
 ## 4. Install
 
-Back up anything you care about first, installing can erase a disk. Then double-click "Install AI-2". The installer asks for location, keyboard, partitions, and your user. For the partitions step:
+Back up anything you care about first, installing can erase a disk. Then double-click "Install AI-2". The installer opens with a language choice (English, Spanish and German are fully translated, and the installed system follows what you pick), then asks for location, keyboard, partitions, and your user. For the partitions step:
 
 * **Erase disk** uses the whole disk for AI-2 (everything on it is lost).
 * **Install alongside** keeps an existing system (for example Windows), lets you shrink it to make room, and gives you a boot menu.

@@ -2,7 +2,7 @@
 
 AI-2 is a Linux distro for ordinary and older PCs, based on Artix Linux (runit). It detects your hardware, assigns a capability tier, tunes the system for it, measures what the machine can really do, and recommends AI models that genuinely fit, locally where possible, remotely by explicit choice.
 
-The oldest validated machine is a 2011 laptop with 4 GB of RAM and no SSE4.1, running a 0.5B model locally.
+The oldest validated machine is a 2011 laptop with 4 GB of RAM and no SSE4.1, running a 0.5B model locally. The installer, the setup wizard and the chat speak English, Spanish and German.
 
 ## Getting started
 

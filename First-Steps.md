@@ -1,6 +1,6 @@
 ## The setup wizard
 
-At your first login a window titled "AI-2 setup" opens by itself and walks you through everything. It scans the computer, tunes the system for its [[tier|Capability Tiers]] (asks for your password once), installs the AI engine build for your CPU, measures what the machine can really do (the [[AI Score|AI Score and Benchmarks]]), recommends a model that fits and offers to download it. A few minutes, three questions.
+At your first login a window titled "AI-2 setup" opens by itself and walks you through everything. It speaks English, Spanish or German, following the language you picked in the installer. It scans the computer, tunes the system for its [[tier|Capability Tiers]] (asks for your password once), installs the AI engine build for your CPU, measures what the machine can really do (the [[AI Score|AI Score and Benchmarks]]), recommends a model that fits and offers to download it. A few minutes, three questions.
 
 The wizard finishes even without a network. It tunes the machine and installs the engine, then says the model and AI Score are pending and offers to come back when you are online. It keeps a transcript (`wizard.log`) and a report (`wizard.json`), and a re-run opens with a one-line summary of what the last run did.
 
@@ -25,6 +25,14 @@ ai-2 chat
 It starts the local AI and opens the chat page in the browser. The AI stops by itself when you have not used it for a while, or stop it now with `ai-2 stop`.
 
 The address bar says "Not Secure" because the page is served by your own computer at 127.0.0.1. Nothing leaves the machine, there is nothing to secure. If the page shows an error the first time, reload it.
+
+On a low-end PC the better way is **Applications > AI-2 Chat (Terminal)**, or:
+
+```
+ai-2 chat --terminal
+```
+
+Same AI, no browser around it, so it appears faster and leaves the browser's memory free for the model. It also works over SSH, and is what `ai-2 chat` uses automatically when there is no graphical display. Enter sends, `/new` starts a fresh conversation, Ctrl-C during an answer stops just that answer.
 
 ## The same steps by hand
 
