@@ -21,6 +21,7 @@ The oldest validated machine is a 2011 laptop with 4 GB of RAM and no SSE4.1, ru
 ## Help
 
 * [[FAQ and Troubleshooting]], Secure Boot, CPU build variants, graphics fallback, common errors.
+* [[Accessibility]], using AI-2 with a screen reader, spoken chat, honest status and limits.
 * [[Validated Hardware]], machines AI-2 has been tested on, with their scores.
 
 ## Elsewhere
