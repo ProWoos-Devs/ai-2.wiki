@@ -7,7 +7,7 @@ AI-2 assigns every machine one of six capability tiers. The tier decides how the
 | Tiny | 2 GB RAM, 1 core | zram (lz4 on pre-SSE4.1 CPUs, zstd otherwise), high swappiness | llama.cpp on demand, exits after 5 idle minutes |
 | Light | 4 GB RAM, 2 cores | zram (zstd), high swappiness | llama.cpp on demand, exits after 10 idle minutes |
 | Standard | 8 GB RAM, 2 cores | zswap (zstd) | llama.cpp, persistent service |
-| Creator | 16 GB RAM, 4 cores | zswap (zstd) | llama.cpp, persistent, GPU offload when available |
+| Creator | 16 GB RAM, 4 cores | zswap (zstd) | llama.cpp, persistent service (CPU-only, like every tier today) |
 | Studio | 32 GB RAM, 4 cores | same configuration as Creator | same as Creator |
 | Workstation | 64 GB RAM, 8 cores | same configuration as Creator | same as Creator |
 

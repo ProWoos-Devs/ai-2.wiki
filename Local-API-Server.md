@@ -28,6 +28,22 @@ ai-2 serve --host 0.0.0.0 --api-key YOUR_KEY
 
 Binding off localhost without a key is refused unless you explicitly pass `--insecure`.
 
+`ai-2 serve` is a foreground command, and there is no boot-time service for it yet. A machine that serves other apps needs the command kept running, in tmux or screen, or in a runit service of your own. `ai-2 chat` only ever starts a server on localhost, without a key.
+
+## Apps that can use it
+
+Any app with a custom OpenAI-compatible base URL takes `http://HOST:8080/v1` plus the key you passed to `--api-key`. The following document such a field (documented by their upstreams as of 2026-09-14, not yet driven end to end from an AI-2 machine):
+
+* Open WebUI: Settings, Admin, Connections, add an OpenAI API connection with the URL and key.
+* Paperless-GPT: `LLM_PROVIDER=openai`, `OPENAI_BASE_URL=http://HOST:8080/v1`, `OPENAI_API_KEY`.
+* Open Notebook: Settings, Models, OpenAI-compatible provider with the base URL and key (its embedding, speech-to-text and text-to-speech slots want their own endpoints, which AI-2 does not offer today).
+* Blinko: the OpenAI provider entry with a custom API endpoint.
+* Home Assistant: only through the community integrations Home LLM (Generic OpenAI backend) or Extended OpenAI Conversation (Base Url). Home Assistant's built-in OpenAI integration works only with the official OpenAI endpoint, its Ollama integration needs an Ollama server, and its Anthropic integration takes only an API key.
+
+These apps run on another machine; the AI-2 machine is only the server. `/v1/models` reports the model file path as the model id. `/v1/embeddings` is not offered today.
+
+Which machine can be the server is a question for the [[AI Score|AI Score and Benchmarks]], not the tier. On the 2011 reference laptop the 0.5B model generates at about 2 tokens per second and reads prompts no faster, so a 1000-token prompt takes minutes before the first output token. Machines like that are the clients: a stronger machine on the network runs `ai-2 serve` and they run `ai-2 chat --remote`. Background jobs such as document tagging tolerate a slow server, a voice assistant does not.
+
 ## Good to know
 
 * `ai-2 serve` warns when free RAM is below the model's measured peak, before you find out the hard way.

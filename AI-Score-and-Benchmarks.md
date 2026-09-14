@@ -22,7 +22,7 @@ The output says in plain words what the speed feels like, and real measured mach
 
 ## Capability stars
 
-Alongside the score, the benchmark rates eight capabilities from 0 to 5 stars. The text capabilities (chat, translation, OCR, document Q&A, voice, coding) are derived from the measured generation speed, with coding demanding the most because long outputs need speed. Image generation and video need a GPU that the text benchmark cannot exercise, so they are gated on VRAM and are honestly 0 stars on a CPU-only machine.
+Alongside the score, the benchmark rates eight capabilities from 0 to 5 stars. The text capabilities (chat, translation, OCR, document Q&A, voice, coding) are derived from the measured generation speed, with coding demanding the most because long outputs need speed. Image generation and video need a GPU that the text benchmark cannot exercise and an engine that can drive it. The packaged engine is CPU-only, so both are 0 stars on every machine today, whatever VRAM the card has (since ai-2 0.13.4; before that a machine with the NVIDIA driver installed got image stars for a path that does not exist). The VRAM thresholds are kept for the day a GPU engine ships.
 
 ## Why not just use RAM?
 
