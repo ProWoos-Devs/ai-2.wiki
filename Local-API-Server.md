@@ -40,7 +40,7 @@ Any app with a custom OpenAI-compatible base URL takes `http://HOST:8080/v1` plu
 * Blinko: the OpenAI provider entry with a custom API endpoint.
 * Home Assistant: only through the community integrations Home LLM (Generic OpenAI backend) or Extended OpenAI Conversation (Base Url). Home Assistant's built-in OpenAI integration works only with the official OpenAI endpoint, its Ollama integration needs an Ollama server, and its Anthropic integration takes only an API key.
 
-These apps run on another machine; the AI-2 machine is only the server. `/v1/models` reports the model file path as the model id. `/v1/embeddings` is not offered today.
+These apps run on another machine; the AI-2 machine is only the server. `/v1/models` reports the model file path as the model id. An embedding endpoint exists as well: `ai-2 serve --model nomic-embed-text-v2-moe --host 0.0.0.0 --api-key KEY` serves `/v1/embeddings` on port 8081 (it is the server `ai-2 doc` uses locally, see [[Commands]]).
 
 Which machine can be the server is a question for the [[AI Score|AI Score and Benchmarks]], not the tier. On the 2011 reference laptop the 0.5B model generates at about 2 tokens per second and reads prompts no faster, so a 1000-token prompt takes minutes before the first output token. Machines like that are the clients: a stronger machine on the network runs `ai-2 serve` and they run `ai-2 chat --remote`. Background jobs such as document tagging tolerate a slow server, a voice assistant does not.
 

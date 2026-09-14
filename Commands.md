@@ -37,8 +37,19 @@ More on the catalog and how recommendations work: [[Models]].
 | `ai-2 chat` | Start the local AI if needed and open the chat page in the browser. |
 | `ai-2 chat --terminal` | Chat right in the terminal, no browser around it: the fastest to appear, the lightest next to the model, and it works over SSH. Used automatically when there is no graphical display. `/new` starts a fresh conversation. |
 | `ai-2 serve` | llama-server on demand with the recommended model, an OpenAI-compatible API on `http://127.0.0.1:8080`, exits when idle. See [[Local API Server]]. |
-| `ai-2 stop` | Stop the local AI and free its memory. |
+| `ai-2 stop` | Stop the local AI (and the document index server) and free their memory. |
 | `ai-2 wizard` | The guided setup, re-runnable any time (`--yes` for unattended). |
+
+## Your documents
+
+| Command | What it does |
+|---|---|
+| `ai-2 doc index FILE...` | Read text files, PDFs, DOCX or scans (`--lang spa` for Spanish OCR) into the documents index. The text is cut into parts of about 110 words and each part is embedded by a second, small on-demand server. Slow on an old CPU, about 9 tokens a second on the 2016 reference laptop, so a 20-page document takes roughly 20 minutes there; the command shows parts done and minutes left, and can be left running. |
+| `ai-2 doc ask "question"` | The closest parts of your documents go to the AI together with the question, and the answer names its sources. When a remote AI is configured (`ai-2 remote`) and the local answer would come from a starter model or after a long wait, the question and the excerpts go there, and the command says so first, because they leave the computer. `--local` and `--remote` decide by hand, `--doc NAME` searches one document, `--top N` changes how many parts are handed over. |
+| `ai-2 doc list` | What is indexed, with the embedding model the index was built with. |
+| `ai-2 doc forget NAME` | Remove a document from the index; `--all` removes everything (a new index may then pick another embedder). |
+
+The index lives in `~/.local/share/ai2/doc/index.sqlite`, plain SQLite, one embedder per index. Nothing new is installed for it: the embedding server is the llama-server AI-2 already ships, running one of the two embedding models in the [[catalog|Models]]. `pdftotext` (poppler) and `tesseract` come with the documents workflow (`ai-2 workflow install documents` prints the package line).
 
 ## Health and help
 

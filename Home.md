@@ -15,7 +15,7 @@ The oldest validated machine is a 2011 laptop with 4 GB of RAM and no SSE4.1, ru
 * [[Commands]], every `ai-2` subcommand explained.
 * [[Capability Tiers]], the six tiers (Tiny, Light, Standard, Creator, Studio, Workstation) and how one is assigned.
 * [[AI Score and Benchmarks]], what the 0-100 score measures and why it, not RAM, gates model recommendations.
-* [[Models]], the catalog, pulling, verifying and removing models.
+* [[Models]], the catalog, pulling, verifying and removing models, and the embedding models `ai-2 doc` uses for your documents.
 * [[Local API Server]], `ai-2 serve`, an OpenAI-compatible API on your own machine.
 
 ## Help

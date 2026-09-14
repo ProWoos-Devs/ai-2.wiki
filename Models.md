@@ -14,6 +14,17 @@ AI-2 keeps a curated catalog of local models it knows how to run well. Everythin
 
 All models are Q4_K_M GGUF quantizations, downloadable anonymously (no Hugging Face account, no gated license click). The live catalog with checksums is [`ai2/data/models.yml`](https://github.com/ProWoos-Devs/ai-2/blob/main/ai2/data/models.yml); it updates with the `ai-2` package through `sudo pacman -Syu`.
 
+## Embedding models (for your documents, not for chat)
+
+`ai-2 doc` indexes your documents with a text embedding model, a different kind of catalog entry that is never offered for chat. Chosen 2026-09-14 on a Spanish test document (the Constitution, 37 parts, 12 questions, was the right part among the top 3):
+
+| Model | Parameters | Download | Peak RAM while indexing | Spanish test | Used on |
+|---|---|---|---|---|---|
+| Nomic Embed Text v2 MoE (multilingual) | 0.475B (0.305B active) | 345 MB | ~1.1 GB | 12/12 | Standard and up |
+| Nomic Embed Text v1.5 (English) | 0.137B | 85 MB | ~300 MB | 11/12 | Tiny and Light |
+
+Both Apache 2.0, first-party repositories, anonymous downloads. all-MiniLM-L6-v2 (the embedder the tier files used to name) found 4 of 12 and was not cataloged. Speed is the cost: on the 2016 reference laptop (2 cores, SSE4.2 build) either nomic model embeds about 9 tokens a second, so indexing is a "start it and come back" job there; see [[Commands]].
+
 ## Downloads you can trust
 
 `ai-2 model pull` resumes interrupted downloads instead of restarting, verifies every file against the catalog's SHA-256 before accepting it, and refuses to start on a full disk. `ai-2 model verify` re-checks everything on disk any time.
