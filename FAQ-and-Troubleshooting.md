@@ -22,7 +22,7 @@ On an installed system, start with `ai-2 doctor`, which checks the engine, model
 
 **The chat page shows an error the first time.** Reload it. On a slow disk the server needs a moment to load the model.
 
-**The AI engine crashes instantly ("illegal instruction").** The wrong CPU build is installed. `ai-2 detect` says which of the three builds (`baseline`, `noavx`, `avx2`) your CPU needs, and `sudo ai-2 runtime install --apply` installs it. A single stray SSE4.1 instruction crashes a pre-2011 CPU, which is exactly why three builds exist.
+**The AI engine crashes instantly ("illegal instruction").** With the one `ai2-llama-cpp` package this should not happen, the engine picks the CPU build at start (x64 as the floor) and every file that must run on a pure-SSE2 machine is checked before it ships. If it does happen, run `ai-2 report` and attach `~/ai2-report.txt` to an issue; it says which module was loaded. A machine still on one of the old per-CPU packages (`ai2-llama-cpp-baseline`, `-noavx`, `-avx2`) gets the new package with the next update.
 
 **Why does the benchmark download a model I did not ask for?** The [[AI Score|AI Score and Benchmarks]] is always measured on one fixed model so scores stay comparable across machines. Benchmarking whatever model happens to be present would produce incomparable numbers, so AI-2 refuses to.
 

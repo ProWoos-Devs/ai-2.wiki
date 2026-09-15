@@ -21,17 +21,17 @@ Server = https://github.com/ProWoos-Devs/ai2-packages/releases/download/x86_64
 
 ```
 sudo pacman -Sy ai2-keyring ai-2
-sudo pacman -S ai2-llama-cpp-baseline    # or -noavx / -avx2, ai-2 detect tells you which
+sudo pacman -S ai2-llama-cpp             # the engine; it picks the build for this CPU at start
 sudo ai-2 init --apply                   # or just: ai-2 wizard
 ```
 
-`ai-2 init --apply` also installs the right engine build for your CPU class by itself, so the middle line is optional. From here, [[First Steps]] applies the same as on an ISO install.
+`ai-2 init --apply` also installs the engine by itself, so the middle line is optional. From here, [[First Steps]] applies the same as on an ISO install.
 
 ## The packages
 
 * `ai-2`, the tool itself.
 * `ai2-keyring`, the package signing key for pacman.
-* `ai2-llama-cpp-baseline` (pure SSE2, for pre-2011 and Llano-class CPUs), `ai2-llama-cpp-noavx` (SSE4.x without AVX), `ai2-llama-cpp-avx2` (Haswell and later). All three come from one pinned llama.cpp release, and every binary is disassembled against its target instruction set before it ships, because a single stray SSE4.1 instruction crashes an old machine.
+* `ai2-llama-cpp`, the engine, one package for every CPU class. llama.cpp from one pinned release, built for plain x86-64, plus one CPU backend module per instruction-set level (x64, sse42, sandybridge, ivybridge, piledriver, haswell, ...); ggml scores the modules against the CPU at start and loads the best, x64 always qualifying. Before it ships, every file that must run on a pure-SSE2 machine is disassembled against that instruction set, and so is every constructor a module runs at load, because a single stray SSE4.1 instruction crashes an old machine. `ai-2 benchmark` records which module ran. (Machines installed before this package carry `ai2-llama-cpp-baseline`, `-noavx` or `-avx2`; the next update swaps them for this one.)
 
 ## Undoing the tuning
 

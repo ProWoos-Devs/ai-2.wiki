@@ -51,6 +51,12 @@ More on the catalog and how recommendations work: [[Models]].
 
 The index lives in `~/.local/share/ai2/doc/index.sqlite`, plain SQLite, one embedder per index. Nothing new is installed for it: the embedding server is the llama-server AI-2 already ships, running one of the two embedding models in the [[catalog|Models]]. `pdftotext` (poppler) and `tesseract` come with the documents workflow (`ai-2 workflow install documents` prints the package line).
 
+## Speech to text
+
+| Command | What it does |
+|---|---|
+| `ai-2 transcribe FILE` | Turns a recording, a voice note or a video's audio into FILE.txt with whisper.cpp, offline. Anything that is not a 16 kHz mono WAV is converted with `ffmpeg` first. `--lang es` names the language (detected otherwise), `--model tiny`, `base` (default) or `small` picks the speech model, downloaded on first use, `-o` sets the output file. Needs the `ai2-whisper-cpp` package, one for every CPU. File transcription only, slow on an old computer: the engine works in 30-second windows, and the tiny model on the 2011 reference laptop took about 13 seconds per window. |
+
 ## Health and help
 
 | Command | What it does |
