@@ -52,6 +52,20 @@ The pack holds the documents' text and the search index, not your file paths. A 
 
 They are English, and they need the English embedding model, which AI-2 fetches the first time you install one.
 
+## Reading them from another machine
+
+The computer holding the packs can answer for the others. On it:
+
+```
+ai-2 gopher --host 0.0.0.0
+```
+
+On any other machine, open `gopher://that-computer:7070/` in a text browser. AI-2 ships **w3m**, which speaks Gopher; lynx does too, and clients exist for phones. Nothing of AI-2 is needed on the asking side.
+
+The menu offers, for each pack, a search item and a list of its documents. Type a question into the search item and the answer comes back as the passages themselves, each naming the document and page it came from, with the pack's licence and attribution underneath.
+
+Only knowledge packs are served. Your own indexed documents stay on your machine unless you add `--all`, and the command says plainly what it is exposing. The chat model is not served at all: an answer takes minutes on the machines AI-2 is built for, far longer than a Gopher client waits, and the passages are the part that is reliable there anyway.
+
 ## Where packs come from
 
 Official packs are built from recipes anyone can read and rerun, at [ProWoos-Devs/ai2-knowledge](https://github.com/ProWoos-Devs/ai2-knowledge). Their checksums ship inside the signed `ai-2` package, so what arrives is what the project published.

@@ -54,6 +54,7 @@ More on the catalog and how recommendations work: [[Models]].
 | `ai-2 knowledge available [TERM]` | The knowledge packs this AI-2 can fetch by name, and which of them are installed. |
 | `ai-2 knowledge install ID` | Fetch a cataloged pack, check its size and SHA-256 and install it. An interrupted download resumes. |
 | `ai-2 knowledge list` / `remove NAME` | The knowledge packs installed here, and removing one. |
+| `ai-2 gopher` | Serve the installed knowledge packs over Gopher (read them from another machine with `w3m gopher://this-computer:7070/`), so any machine on the network can ask them with an ordinary Gopher client and no AI-2 of its own. Search items answer with the passages themselves, named and attributed. Knowledge packs only unless `--all`; `--host 0.0.0.0` shares it with the network, `--port` defaults to 7070. The chat model is not served, because an answer takes minutes and no Gopher client waits that long. |
 
 Documents live in collections. `ai-2 doc index --in NAME FILE` adds to a named one (without `--in`, to `documents`), and `ask` and `search` look in all of them unless `--in NAME` picks one; with several, the sources name the collection. Each collection is `~/.local/share/ai2/doc/NAME/index.sqlite`, plain SQLite, one embedding model per collection. A question is embedded once, so a collection built with another embedding model is left out of a search across collections, and the command says so. The single index of 0.14 and 0.15 becomes the `documents` collection by itself.
 
