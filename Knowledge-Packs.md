@@ -20,6 +20,8 @@ ai-2 doc search "how do I find a big file?"     the passages themselves, with th
 ai-2 doc ask "how do I find a big file?"        the AI answers from those passages
 ```
 
+In the menu it is **Applications > AI-2 > Search Knowledge**, which opens a window that asks for a question and keeps asking. It shows passages from the documents on this computer, so nothing in the answer is written by the AI.
+
 `ai-2 doc search` needs no chat model at all, which is why it answers in seconds on an old machine where `ask` takes minutes. Both name where the text came from, down to the page for a PDF, and a pack's own licence and attribution are printed with its results.
 
 ## Making one for yourself
@@ -38,11 +40,15 @@ ai-2 knowledge install recipes.ai2pack
 ai-2 doc search "how long do I boil an egg?"
 ```
 
-The pack holds the documents' text and the search index, not your file paths. A pack can only be searched with the embedding model that built it, and AI-2 fetches that model for you if it is missing.
+The pack holds the documents' text and the search index, not your file paths. A pack can only be searched with the embedding model that built it, and AI-2 fetches that model for you if it is missing (on an ISO install of 2026-09-16 or later the English one is already on the machine).
 
-## The three that come with AI-2
+## The three official packs
 
-`ai-2 knowledge available` lists them, and `ai-2 knowledge install ID` fetches one:
+Which of these are already on your computer depends on how it got AI-2.
+
+**Installed from the ISO of 2026-09-16 or later:** all three are already there, and so is the English embedding model they need. Nothing to download, nothing to set up; `ai-2 knowledge list` shows them and `ai-2 doc search` answers straight away, with no network at all.
+
+**An older AI-2 brought up to date:** the packs are not added by an update, because an update changes packages and not your documents. `ai-2 knowledge available` lists them and `ai-2 knowledge install ID` fetches one, which also fetches the English embedding model the first time.
 
 | Pack | What is in it | Size |
 |---|---|---|
@@ -50,7 +56,7 @@ The pack holds the documents' text and the search index, not your file paths. A 
 | `linux-essentials` | Twenty everyday tasks on a Linux machine, written for AI-2 (which runs runit, so `systemctl` does not exist here) | 125 KB |
 | `everyday` | 196 countries with their capitals, currencies, official languages, country codes and calling codes, from Wikidata | 579 KB |
 
-They are English, and they need the English embedding model, which AI-2 fetches the first time you install one.
+All three are English and share one embedding model, so installing a second and third pack costs only the pack.
 
 ## Reading them from another machine
 
