@@ -78,7 +78,7 @@ Official packs are built from recipes anyone can read and rerun, at [ProWoos-Dev
 
 That repository also carries packs made by other people. Those are listed with their licence and their source, and they are downloaded, checked against their checksum and installed once before being accepted, but nobody has verified that their contents are correct. AI-2 says so where they are listed.
 
-If you want to contribute one, the rules and the checks are in that repository's README. Two things matter most: the content must be something you may redistribute (public domain, CC0, CC BY or CC BY-SA, with the attribution line in the pack), and it must answer questions asked in ordinary words, which in testing meant writing topics as tasks rather than copying a reference manual.
+If you want to contribute one, that repository has a step-by-step guide, [CONTRIBUTING.md](https://github.com/ProWoos-Devs/ai2-knowledge/blob/main/CONTRIBUTING.md), which covers everything from a folder of text to a merged catalog entry, including building a pack on a machine that does not run AI-2. Two things matter most: the content must be something you may redistribute (public domain, CC0, CC BY or CC BY-SA, with the attribution line in the pack), and it must answer questions asked in ordinary words, which in testing meant writing topics as tasks rather than copying a reference manual.
 
 ## What packs are not
 
