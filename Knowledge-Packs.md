@@ -1,15 +1,17 @@
 A knowledge pack is a set of documents your computer can search and answer from with no internet connection, naming the source of every answer. AI-2 installs one as a collection like any other, so `ai-2 doc search` and `ai-2 doc ask` find it straight away.
 
+**The community catalog, https://github.com/ProWoos-Devs/ai2-knowledge, is where every pack is listed with its download, and where you share one you made.** Anyone can add a pack, and the AI-2 project's own three are in it with everyone else's.
+
 Packs exist because indexing is the slow part. Turning a book into something searchable runs at a few parts per second on a 2011 laptop and takes minutes to hours; searching it afterwards takes seconds. A pack is that slow work done once, on a fast computer, and shipped as one file.
 
 ## Using them
 
 | Command | What it does |
 |---|---|
-| `ai-2 knowledge list` | The packs installed on this computer, with their version and licence. |
-| `ai-2 knowledge available` | The packs this AI-2 can fetch by name, and which of them you already have. |
+| `ai-2 knowledge list` | The packs installed on this computer, with their version and license. |
+| `ai-2 knowledge available` | The packs of the community catalog this AI-2 can fetch by name, who made each, and which of them you already have. |
 | `ai-2 knowledge install ID` | Fetch one by name, check it and install it. |
-| `ai-2 knowledge install FILE.ai2pack` | Install a pack file someone gave you, or that you made yourself. |
+| `ai-2 knowledge install FILE.ai2pack` | Install a pack file you downloaded from [the catalog](https://github.com/ProWoos-Devs/ai2-knowledge), that someone gave you, or that you made yourself. |
 | `ai-2 knowledge remove ID` | Remove an installed pack. |
 | `ai-2 knowledge export NAME` | Turn one of your own document collections into a pack file. |
 
@@ -42,7 +44,7 @@ ai-2 doc search "how long do I boil an egg?"
 
 The pack holds the documents' text and the search index, not your file paths. A pack can only be searched with the embedding model that built it, and AI-2 fetches that model for you if it is missing (on an ISO install of 2026-09-16 or later the English one is already on the machine).
 
-## The three official packs
+## The three packs that come with AI-2
 
 Which of these are already on your computer depends on how it got AI-2.
 
@@ -68,20 +70,22 @@ ai-2 gopher --host 0.0.0.0
 
 On any other machine, open `gopher://that-computer:7070/` in a text browser. AI-2 ships **w3m**, which speaks Gopher; lynx does too, and clients exist for phones. Nothing of AI-2 is needed on the asking side.
 
-The menu offers, for each pack, a search item and a list of its documents. Type a question into the search item and the answer comes back as the passages themselves, each naming the document and page it came from, with the pack's licence and attribution underneath.
+The menu offers, for each pack, a search item and a list of its documents. Type a question into the search item and the answer comes back as the passages themselves, each naming the document and page it came from, with the pack's license and attribution underneath.
 
 Only knowledge packs are served. Your own indexed documents stay on your machine unless you add `--all`, and the command says plainly what it is exposing. The chat model is not served at all: an answer takes minutes on the machines AI-2 is built for, far longer than a Gopher client waits, and the passages are the part that is reliable there anyway.
 
-## Where packs come from
+## Where packs come from, and where yours goes
 
-Official packs are built from recipes anyone can read and rerun, at [ProWoos-Devs/ai2-knowledge](https://github.com/ProWoos-Devs/ai2-knowledge). Their checksums ship inside the signed `ai-2` package, so what arrives is what the project published.
+One place, the community catalog at [ProWoos-Devs/ai2-knowledge](https://github.com/ProWoos-Devs/ai2-knowledge). Its front page lists every pack with what is in it, who made it, its language, size, license and a download link. Packs are made by anyone: the three that come with AI-2 were made by the project, from recipes in that repository that anyone can read and rerun, and they sit in the catalog next to everyone else's.
 
-That repository also carries packs made by other people. Those are listed with their licence and their source, and they are downloaded, checked against their checksum and installed once before being accepted, but nobody has verified that their contents are correct. AI-2 says so where they are listed.
+Every entry is checked the same way before it is accepted: the file is downloaded, checked against its checksum, installed by AI-2 itself and compared with what the entry claims. Nobody verifies that a pack's contents are correct; each entry names who made the pack, and that is what you go by.
 
-If you want to contribute one, that repository has a step-by-step guide, [CONTRIBUTING.md](https://github.com/ProWoos-Devs/ai2-knowledge/blob/main/CONTRIBUTING.md), which covers everything from a folder of text to a merged catalog entry, including building a pack on a machine that does not run AI-2. Two things matter most: the content must be something you may redistribute (public domain, CC0, CC BY or CC BY-SA, with the attribution line in the pack), and it must answer questions asked in ordinary words, which in testing meant writing topics as tasks rather than copying a reference manual.
+Each `ai-2` release carries a copy of the catalog inside the signed package, and `ai-2 knowledge install ID` resolves a name only against that copy, so what arrives is checked against a hash the package signature covers. A pack added to the catalog after your `ai-2` was released is listed by name from the next release on; until then, download its file from the catalog and run `ai-2 knowledge install FILE.ai2pack`.
+
+To share a pack you made, that repository has a step-by-step guide, [CONTRIBUTING.md](https://github.com/ProWoos-Devs/ai2-knowledge/blob/main/CONTRIBUTING.md), which covers everything from a folder of text to a merged catalog entry, including building a pack on a machine that does not run AI-2. Two things matter most: the content must be something you may redistribute (public domain, CC0, CC BY or CC BY-SA, with the attribution line in the pack), and it must answer questions asked in ordinary words, which in testing meant writing topics as tasks rather than copying a reference manual.
 
 ## What packs are not
 
 They do not teach the AI anything. The model on your computer is unchanged; the pack is searched, and the passages found are handed to the model with your question. That is why an answer can name its source, and why a pack is as up to date as the day it was built, no more.
 
-For that reason official packs avoid anything that goes stale: no prices, no populations, no security advice, no "who currently holds this office". A pack that sits on a machine for two years should still be right.
+For that reason the packs that come with AI-2 avoid anything that goes stale: no prices, no populations, no security advice, no "who currently holds this office". A pack that sits on a machine for two years should still be right.
