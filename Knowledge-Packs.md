@@ -9,7 +9,7 @@ Packs exist because indexing is the slow part. Turning a book into something sea
 | Command | What it does |
 |---|---|
 | `ai-2 knowledge list` | The packs installed on this computer, with their version and license. |
-| `ai-2 knowledge available` | The packs of the community catalog this AI-2 can fetch by name, who made each, and which of them you already have. |
+| `ai-2 knowledge available` | The packs of the community catalog this AI-2 can fetch by name, and which of them you already have. |
 | `ai-2 knowledge install ID` | Fetch one by name, check it and install it. |
 | `ai-2 knowledge install FILE.ai2pack` | Install a pack file you downloaded from [the catalog](https://github.com/ProWoos-Devs/ai2-knowledge), that someone gave you, or that you made yourself. |
 | `ai-2 knowledge remove ID` | Remove an installed pack. |
