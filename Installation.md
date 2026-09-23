@@ -23,6 +23,8 @@ Verify the download:
 sha256sum -c ai-2-x86_64.iso.sha256
 ```
 
+To check the signature on that checksum too, and the key it was made with, see [[Verifying and Pinning|Verifying-and-Pinning]].
+
 The boot menu also has a "Check this stick first" entry that verifies the written stick itself.
 
 ## 2. Write the USB stick
