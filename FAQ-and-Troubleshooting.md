@@ -28,6 +28,10 @@ On an installed system, start with `ai-2 doctor`, which checks the engine, model
 
 **Why is the recommended model so small? I have the RAM for a bigger one.** RAM says what fits, not what runs. The recommendation is gated by measured speed, and AI-2 would rather tell you a big model is unusably slow on this machine than pretend, see [[Models]].
 
+## Updates
+
+**A bubble says updates are available, and Software Updates then has nothing to install.** Fixed in ai-2 0.19.3. In earlier versions, an update check that was running while updates were being installed could save its old count afterwards, and the bubble repeated that count at the next logins. It clears by itself within a day. To clear it at once, run `ai-2 update-check` in a terminal, which checks again and answers "The system is current."
+
 ## Remote access
 
 **Getting help from someone remotely, in the live session.** Double-click "Remote help (SSH)" on the live desktop, it shows the exact command and password the helper types on their computer. Only machines on your own network can connect, and it ends at shutdown.
