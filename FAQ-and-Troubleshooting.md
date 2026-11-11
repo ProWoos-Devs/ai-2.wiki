@@ -1,4 +1,4 @@
-On an installed system, start with `ai-2 doctor`, which checks the engine, model, tuning, services and repository key. For a bug report, `ai-2 report` writes `~/ai2-report.txt` to attach to an [issue](https://github.com/ProWoos-Devs/ai-2/issues). Questions and ideas go to [Discussions](https://github.com/ProWoos-Devs/ai-2/discussions).
+On an installed system, start with `ai-2 doctor`, which checks the engine, model, tuning, services and repository key, and the health of the disk, the battery and the processor's temperature. For a bug report, `ai-2 report` writes `~/ai2-report.txt` to attach to an [issue](https://github.com/ProWoos-Devs/ai-2/issues). Questions and ideas go to [Discussions](https://github.com/ProWoos-Devs/ai-2/discussions).
 
 ## Booting the stick
 
@@ -29,6 +29,8 @@ On an installed system, start with `ai-2 doctor`, which checks the engine, model
 **Why does the benchmark download a model I did not ask for?** The [[AI Score|AI Score and Benchmarks]] is always measured on one fixed model so scores stay comparable across machines. Benchmarking whatever model happens to be present would produce incomparable numbers, so AI-2 refuses to.
 
 **Why is the recommended model so small? I have the RAM for a bigger one.** RAM says what fits, not what runs. The recommendation is gated by measured speed, and AI-2 would rather tell you a big model is unusably slow on this machine than pretend, see [[Models]].
+
+**The AI got slower after a few minutes, or the laptop is very hot.** AI work uses the whole processor, and an old laptop's cooling often no longer keeps up. AI-2 reads the processor's temperature every 5 seconds. At 85 °C it lowers the top speed one step, and it raises it again once the processor is under 79 °C, so the computer stays away from the point where its own firmware would step in. `ai-2 doctor` says when this is happening. The cure is the cooling: check that the fan turns, clean the air vents, and keep the laptop on a hard surface. To choose another ceiling, write `ceiling = 80` (any value from 50 to 100) in `/etc/ai2/cpu-guard.conf` as administrator and restart the computer; `ceiling = off` switches the guard off.
 
 ## Updates
 
