@@ -26,6 +26,8 @@ In the menu it is **Applications > AI-2 > Search Knowledge**, which opens a wind
 
 In the AI-2 chat, the **Search Knowledge Packs** button under the message box does the same from the AI-2 Gopher app (AI-2 0.28.0 with AI-2 Gopher 1.6.0 or later). It opens a menu with one search across all the Knowledge Packs on this computer, including ones installed from a file, and a search and a list of topics for each one. The results are headed **Closest passages**, because the nearest text is returned even when no Knowledge Pack covers the question. Each result names its source, **Read the complete topic** opens the whole document, and the Back arrow returns to the conversation as you left it. Nothing there is written by the AI, and each search stands alone. A search across Knowledge Packs built with different embedding models swaps the embedding engine for each one, which is much slower.
 
+From the release after 0.29.5, when you ask the chat a question and no Knowledge Pack on this computer has a matching passage, the chat may name one Knowledge Pack from the catalog that would show a passage for it once installed. It gives the title, **Applications > AI-2 > Knowledge Packs** and the command `ai-2 knowledge install ID`, above the AI's answer, and it says "may cover it" because a close passage is not always the answer. Chat suggests packs that use a search model already used for your question. On a fresh installation, open **Applications > AI-2 > Knowledge Packs** to find your first Spanish pack.
+
 `ai-2 doc search` needs no chat model at all, which is why it answers in seconds on an old machine where `ask` takes minutes. Both name where the text came from, down to the page for a PDF, and a pack's own licence and attribution are printed with its results.
 
 ## Making one for yourself
@@ -45,6 +47,8 @@ ai-2 doc search "how long do I boil an egg?"
 ```
 
 The pack holds the documents' text and the search index, not your file paths. A pack can only be searched with the embedding model that built it, and AI-2 fetches that model for you if it is missing (on an ISO install of 2026-09-16 or later the English one is already on the machine).
+
+A topic of a Knowledge Pack may carry a short answer for the AI-2 chat, a section headed `SHORT ANSWER` (`RESPUESTA CORTA` in a Spanish topic, `KURZE ANTWORT` in a German one), with the heading in capitals alone on its line, a blank line above and below it, once in the topic, and under it the answer in at most 150 words before the next heading in capitals. When a question in the chat matches the top of such a topic, the chat shows that answer in place of the matched passage, and a topic without the section, which is optional, is shown as before.
 
 ## The three packs that come with AI-2
 
@@ -76,7 +80,9 @@ On any other machine, open `gopher://that-computer:7071/` in a text browser. AI-
 
 The menu offers, for each pack, a search item and a list of its documents. Type a question into the search item and the answer comes back as the passages themselves, each naming the document and page it came from, with the pack's license and attribution underneath. `gopher://that-computer:7071/1/knowledge` is a menu with one search across all the Knowledge Packs on that computer.
 
-Only knowledge packs are served. Your own indexed documents stay on your machine unless you add `--all`, and the command says plainly what it is exposing. Chat answers only on the computer it runs on, because Gopher has no passwords or encryption. Other machines can read and search the Knowledge Packs, but they cannot reach the chat model.
+In the local chat, choose **Ask this collection**, select an indexed collection or Knowledge Pack, then enter your question. The result shows cited passages from that collection only, with a topic's short answer in place of a passage at the top of the topic, as in the chat. Open **Read the complete topic** to read the source, **Search again** to stay in the collection, or use Back to return to the conversation. A personal collection can be added with `ai-2 doc index --in lessons FILE`. The collection picker and its private document links are available only to the same local Linux account.
+
+Over the network, only knowledge packs are served by default. Your own indexed documents stay on your machine unless you add `--all`, and the command says plainly what it is exposing. Chat answers only on the computer it runs on, because Gopher has no passwords or encryption. Other machines can read and search the Knowledge Packs, but they cannot reach the chat model.
 
 ## Where packs come from, and where yours goes
 
