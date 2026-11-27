@@ -15,6 +15,8 @@ Packs exist because indexing is the slow part. Turning a book into something sea
 | `ai-2 knowledge remove ID` | Remove an installed pack. |
 | `ai-2 knowledge export NAME` | Turn one of your own document collections into a pack file. |
 
+The same can be done in **Applications > AI-2 > Knowledge Packs**, which lists the Knowledge Packs installed on this computer with **Remove** beside each one. A Knowledge Pack that comes with AI-2 has no Remove button, because a package owns its files.
+
 Then ask, the ordinary way:
 
 ```
@@ -22,7 +24,7 @@ ai-2 doc search "how do I find a big file?"     the passages themselves, with th
 ai-2 doc ask "how do I find a big file?"        the AI answers from those passages
 ```
 
-In the menu it is **Applications > AI-2 > Search Knowledge**, which opens a window that asks for a question and keeps asking. It shows passages from the documents on this computer, so nothing in the answer is written by the AI.
+In the menu it is **Applications > AI-2 > Search Knowledge Packs**, which opens a window that asks for a question and keeps asking. It shows passages from the documents on this computer, so nothing in the answer is written by the AI.
 
 In the AI-2 chat, the **Search Knowledge Packs** button under the message box does the same from the AI-2 Gopher app (AI-2 0.28.0 with AI-2 Gopher 1.6.0 or later). It opens a menu with one search across all the Knowledge Packs on this computer, including ones installed from a file, and a search and a list of topics for each one. The results are headed **Closest passages**, because the nearest text is returned even when no Knowledge Pack covers the question. Each result names its source, **Read the complete topic** opens the whole document, and the Back arrow returns to the conversation as you left it. Nothing there is written by the AI, and each search stands alone. A search across Knowledge Packs built with different embedding models swaps the embedding engine for each one, which is much slower.
 
@@ -31,6 +33,14 @@ From the release after 0.29.5, when you ask the chat a question and no Knowledge
 `ai-2 doc search` needs no chat model at all, which is why it answers in seconds on an old machine where `ask` takes minutes. Both name where the text came from, down to the page for a PDF, and a pack's own licence and attribution are printed with its results.
 
 ## Making one for yourself
+
+Open **Applications > AI-2 > Knowledge Packs > Create a Knowledge Pack**. Give it a title, choose the language of the documents, then drop in text files or PDFs and paste any notes. For a scanned PDF, run text recognition first. **Create** indexes the documents on this computer. If the search model is missing, the window shows the download size first. Once the model is on disk you can create and search offline. Indexing in Spanish and other languages that use the multilingual model needs more memory than indexing in English.
+
+Try a question in the new collection. You can reopen it under **My private collections** or in the chat's **Ask this collection**. A collection you create stays in your own account on this computer. **Save a Knowledge Pack file** makes a portable copy with the documents' searchable text. On another AI-2 computer, open **Knowledge Packs > Install a Knowledge Pack from a file** and choose the copy on your USB stick. That computer also needs the matching search model.
+
+**Prepare for community sharing** is optional. Supply the author, source credits, redistribution license and category. The window saves the Knowledge Pack file under `packs/` and a `catalog-entry.yml` with the checksum and catalog metadata. It tests the candidate with the bundled catalog validator, including a fresh install. Nothing is uploaded. To submit it, add the Knowledge Pack file and its entry to the catalog following the [community guide](https://github.com/ProWoos-Devs/ai2-knowledge/blob/main/CONTRIBUTING.md).
+
+### From the terminal
 
 This is the household case: a recent computer does the indexing, the old one does the asking.
 
